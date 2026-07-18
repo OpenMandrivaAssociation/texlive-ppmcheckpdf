@@ -1,5 +1,6 @@
 %global tl_name ppmcheckpdf
 %global tl_revision 74165
+%global tl_bin_links ppmcheckpdf:%{_texmfdistdir}/scripts/ppmcheckpdf/ppmcheckpdf.lua
 
 Name:		texlive-%{tl_name}
 Epoch:		1
@@ -15,6 +16,8 @@ BuildArch:	noarch
 BuildSystem:	texlive
 Requires:	texlive(ppmcheckpdf.bin)
 Provides:	texlive(%{tl_name}) = %{tl_revision}
+Provides:	texlive(%{tl_name}.bin) = %{tl_revision}
+Provides:	texlive-%{tl_name}.bin = %{EVRD}
 
 %description
 The build system l3build normally writes the contents of some boxes from
